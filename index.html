@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#81c6ed" />
+    <meta name="description" content="骑上 Peace4Luv 88 号越野摩托，飞越微型星球的红土跳台、岩洞和峡谷。按住 speedup 加速，松开低速巡航。" />
+    <link rel="icon" href="data:," />
+    <title>微型星球越野摩托 · Peace4Luv 88</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #90ceed;
+      }
+      body {
+        display: grid;
+        place-items: center;
+      }
+      #game {
+        position: relative;
+        isolation: isolate;
+        width: 100%;
+        height: 100%;
+      }
+      #gas {
+        --size: clamp(64px, 10.25vmin, 88px);
+        --gap: clamp(16px, 3.6vmin, 40px);
+        position: absolute;
+        left: 50%;
+        translate: -50% 0;
+        bottom: max(var(--gap), env(safe-area-inset-bottom));
+        width: calc(2 * var(--size));
+        height: var(--size);
+        border: 0;
+        border-radius: var(--size);
+        padding: 0 0 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--size) * 0.08);
+        color: #231b11;
+        background: linear-gradient(155deg, #ffca44, #ff9300 65%, #fa7800);
+        box-shadow:
+          inset 0 0 0 2px #191b1e,
+          inset 0 0 0 3px #ffe59c96,
+          inset 0 -6px 0 #d9640080,
+          0 4px 0 #191b1e,
+          0 7px 16px #08131744;
+        font:
+          italic 850 calc(var(--size) * 0.272)/1 system-ui,
+          sans-serif;
+        letter-spacing: -0.035em;
+        cursor: pointer;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          transform 85ms,
+          filter 85ms,
+          box-shadow 85ms;
+      }
+      #gas svg {
+        width: 15%;
+        fill: currentColor;
+        pointer-events: none;
+      }
+      #gas:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 4px;
+      }
+      @media (hover: hover) {
+        #gas:hover {
+          filter: brightness(1.1);
+        }
+      }
+      #gas.pressed {
+        transform: translateY(4px) scale(0.97);
+        filter: brightness(0.94);
+        box-shadow:
+          inset 0 0 0 2px #191b1e,
+          inset 0 3px 7px #0f131950,
+          0 2px 6px #08131733;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="game">
+      <canvas
+        aria-label="微型星球越野摩托。方向键骑行，空格跳跃，空中再按空格翻转，R 重置，M 自动演示。"
+      ></canvas>
+      <button type="button" id="gas" lang="en" aria-keyshortcuts="w ArrowUp">
+        <svg viewBox="0 0 32 26" aria-hidden="true">
+          <path d="M2 26l14-7 14 7v-6l-14-7-14 7zm0-12 14-7 14 7V8L16 1 2 8z" />
+        </svg>
+        speedup
+      </button>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

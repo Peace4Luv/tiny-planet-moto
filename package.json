@@ -1,0 +1,28 @@
+{
+  "name": "tiny-planet-moto",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build --base=./ && node scripts/standalone.mjs",
+    "preview": "vite preview",
+    "test": "tsx --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2"
+  },
+  "license": "MIT",
+  "description": "Ride a motocross bike around a tiny procedural planet in Three.js.",
+  "homepage": "https://moto.peace4luv.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Peace4Luv/tiny-planet-moto.git"
+  }
+}
